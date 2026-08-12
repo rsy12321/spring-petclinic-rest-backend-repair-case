@@ -1,3 +1,11 @@
+## Portfolio Repair Case
+
+This repository contains a scoped backend repair case based on the Apache-2.0 licensed Spring PetClinic REST project. The upstream project itself was not authored by me.
+
+See [PORTFOLIO_REPAIR_CASE.md](PORTFOLIO_REPAIR_CASE.md) for the reproduced defects, scoped repairs, verification results, evidence, and explicit boundaries.
+
+---
+
 # REST version of Spring PetClinic Sample Application (spring-framework-petclinic extend ) 
 
 [![Java Build Status](https://github.com/spring-petclinic/spring-petclinic-rest/actions/workflows/maven-build.yml/badge.svg)](https://github.com/spring-petclinic/spring-petclinic-rest/actions/workflows/maven-build.yml)

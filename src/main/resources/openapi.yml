@@ -2034,7 +2034,6 @@ components:
               format: int32
               minimum: 0
               example: 1
-              readOnly: true
             visits:
               title: Visits
               description: Vet visit bookings for this pet.
@@ -2044,6 +2043,7 @@ components:
               readOnly: true
           required:
             - id
+            - ownerId
             - type
             - visits
     VetFields:

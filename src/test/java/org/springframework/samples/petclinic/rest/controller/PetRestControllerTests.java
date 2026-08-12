@@ -26,6 +26,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.samples.petclinic.mapper.PetMapper;
+import org.springframework.samples.petclinic.model.Owner;
 import org.springframework.samples.petclinic.model.Pet;
 import org.springframework.samples.petclinic.rest.advice.ExceptionControllerAdvice;
 import org.springframework.samples.petclinic.rest.dto.OwnerDto;
@@ -94,12 +95,14 @@ class PetRestControllerTests {
         pets.add(pet.id(3)
             .name("Rosy")
             .birthDate(LocalDate.now())
+            .ownerId(1)
             .type(petType));
 
         pet = new PetDto();
         pets.add(pet.id(4)
             .name("Jewel")
             .birthDate(LocalDate.now())
+            .ownerId(1)
             .type(petType));
     }
 
@@ -223,6 +226,9 @@ class PetRestControllerTests {
     @WithMockUser(roles = "OWNER_ADMIN")
     void testAddPetSuccess() throws Exception {
         PetDto newPet = pets.get(0);
+        Owner owner = new Owner();
+        owner.setId(1);
+        given(this.clinicService.findOwnerById(1)).willReturn(owner);
         ObjectMapper mapper = new ObjectMapper();
         mapper.registerModule(new JavaTimeModule());
         String newPetAsJSON = mapper.writeValueAsString(newPet);
